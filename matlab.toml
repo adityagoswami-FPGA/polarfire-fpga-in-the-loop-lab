@@ -1,0 +1,12 @@
+name = "PolarFire FPGA-in-the-Loop Lab"
+
+[folders]
+path = ["src"]
+test = ["tests"]
+
+[project]
+summary = "Source-only FIL workflows for MATLAB R2026b and Libero SoC 2025.1. Requires HDL Coder, HDL Verifier, Fixed-Point Designer, a supported compiler, and the matching Microchip FPGA support package."
+
+[simulink]
+cache-folder = "build/cache"
+codegen-folder = "build/codegen"
