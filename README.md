@@ -1,24 +1,3 @@
-# PolarFire FPGA-in-the-Loop Lab
-
-A source-only, personal engineering lab for four MATLAB/Simulink FPGA-in-the-loop (FIL) workflows targeting the PolarFire Evaluation Kit. The intended toolchain is **MATLAB R2026b Update 1 + Libero SoC 2025.1**. The repository separates example acquisition, reference capture, generation, explicit programming, and hardware verification.
-
-MathWorks example assets are acquired locally through official `openExample` into ignored `build/`. No original vendor VHDL, models, licensed IP implementations, corporate documentation, or original run scripts are copied into the tracked source tree.
-
-## Status and Evidence
-
-**Historical hardware-test results are preserved below.** No full R2026b Update 1 / Libero 2025.1 rebuild or new board run was performed during publication. The Microchip FPGA and MinGW compiler support packages are now registered, and the MinGW compiler binary is present. The current MATLAB session has not selected a C++ compiler, so build preflight remains blocked until compiler configuration is refreshed.
-
-Preparation checks on December 4, 2026: **21/21 software unit tests passed** using R2026b Update 1, with **zero Code Analyzer findings**. Clean official-example acquisition and capture of **60,001 aligned fixed-point reference samples** passed. The MATLAB project loaded successfully, and a running-tool probe confirmed **Libero 2025.1.0.14**. Missing build prerequisites were verified to stop before build or hardware actions. These are not hardware-validation results.
-
-Historical evidence from **R2026a Update 2 / Libero 2024.1**, not validation of this repository or the new toolchain:
-
-| Workflow | Historical observation | Boundary |
-| --- | --- | --- |
-| 2 | First 2,000 of 60,001 reference samples: zero LSB mismatches | Contiguous prefix only, not the complete 60,001-sample sequence |
-| 4 | Displayed zero difference over 2,000 samples against its own PID reference | Not proof of LSB identity with the shipped Simulink PID |
-
-Historical screenshots are excluded pending rights/privacy review. Raw logs, device serial numbers (DSNs), licensed IP, internal whitepapers, and corporate slides are not included. This is not a certified controller, a motor-hardware demonstration, a claim of 60,000-sample coverage, or evidence of new-toolchain post-route timing closure.
-
 ## Workflows
 
 ```mermaid
@@ -57,8 +36,6 @@ flowchart LR
 After installing MinGW, restart MATLAB if necessary and select the compiler with `mex -setup C++` before a new build. Support-package registration alone is not proof that the running MATLAB session has configured its compiler.
 
 No helper installs software or automatically changes NIC settings, credentials, or persistent system configuration. Any required host network setup is a separate, manually reviewed responsibility.
-
-The old prerelease support-package **MPF300T versus MPF300TS** targeting issue is historical. It is not evidence that the new stable package has the same bug or that a license upgrade is required. Before programming, inspect the **operative generated Libero project**, confirm MPF300TS / FCG1152, and review implementation, clock constraints, and setup/hold timing reports. A wrapper completion message is not timing closure.
 
 ## Repository Layout
 
